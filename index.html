@@ -8,13 +8,13 @@
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <!--
   HOW TO UPDATE:
-  - When a new version is released, change the "Version 1.7" text below.
+  - When a new version is released, change the "Version 1.8" text below.
   - The app size (MB) appears automatically once the APK is in place;
     if it does not, write it manually in the span with id="app-size".
   - The APK is hosted as a GitHub Release asset (too large for the site itself).
   - To publish a download link, replace BOTH occurrences of APK_DOWNLOAD_URL
     below (the button href and the JS constant) with the release asset URL,
-    e.g. https://github.com/USERNAME/editor-download/releases/download/v1.7/Editor-Download.apk
+    e.g. https://github.com/USERNAME/editor-download/releases/download/v1.8/Editor-Download.apk
 -->
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -177,13 +177,13 @@
 
   <!-- Download -->
   <div class="download-box">
-    <a id="download-btn" class="download-btn" href="https://github.com/tgtarun56-bot/editor-download/releases/download/v1.7/Editor-Download.apk" download>⬇&nbsp; Download Android App</a>
+    <a id="download-btn" class="download-btn" href="https://github.com/tgtarun56-bot/editor-download/releases/download/v1.8/Editor-Download.apk" download>⬇&nbsp; Download Android App</a>
     <p class="download-note">Free • For Android only</p>
-    <p class="version-line">Version 1.7<span id="app-size"> • 105 MB</span></p>
+    <p class="version-line">Version 1.8<span id="app-size"> • 105 MB</span></p>
   </div>
 
-  <!-- Sponsored ad: its OWN section above the creator card (filled from promo.json when enabled; hidden otherwise). The GJ4 creator card below ALWAYS stays visible. -->
-  <div id="promo-card" class="promo" hidden></div>
+  <!-- Sponsored ads: their OWN sections above the creator card, one per enabled ad in promo.json (single object or {"ads":[...]}). The GJ4 creator card below ALWAYS stays visible. -->
+  <div id="promo-cards"></div>
 
   <!-- Creator (always visible, even when an ad is on) -->
   <div id="creator-card" class="creator">
@@ -289,9 +289,9 @@
   // ============================================================
   // APK DOWNLOAD LINK — replace this placeholder with the
   // GitHub Release asset URL, e.g.
-  // https://github.com/USERNAME/editor-download/releases/download/v1.7/Editor-Download.apk
+  // https://github.com/USERNAME/editor-download/releases/download/v1.8/Editor-Download.apk
   // (also replace the same placeholder in the button href above)
-  var APK_DOWNLOAD_URL = 'https://github.com/tgtarun56-bot/editor-download/releases/download/v1.7/Editor-Download.apk';
+  var APK_DOWNLOAD_URL = 'https://github.com/tgtarun56-bot/editor-download/releases/download/v1.8/Editor-Download.apk';
   // ============================================================
 
   var btn = document.getElementById('download-btn');
@@ -337,14 +337,16 @@
 </script>
 <script>
 (function () {
-  // Remote ad: the SAME promo.json the Android app reads, so one
-  // edit changes the ad on this page and in the app. The ad gets
-  // its own section ABOVE the creator card; the GJ4 EDITING creator
-  // card (channel + Instagram ID) ALWAYS stays visible below it,
-  // whether the ad is on, off, invalid or unreachable.
-  var promoCard = document.getElementById('promo-card');
+  // Remote ads: the SAME promo.json the Android app reads, so one
+  // edit changes the ads on this page and in the app. Each enabled ad
+  // gets its own SPONSORED section ABOVE the creator card; the GJ4
+  // EDITING creator card (channel + Instagram ID) ALWAYS stays visible
+  // below them, whether ads are on, off, invalid or unreachable.
+  // Formats: single {"enabled":true,...} or {"ads":[{...},{...}]}
+  // (max 10 shown; disabled/invalid entries are skipped).
+  var promoContainer = document.getElementById('promo-cards');
   var creatorCard = document.getElementById('creator-card');
-  if (!promoCard || !creatorCard) return;
+  if (!promoContainer || !creatorCard) return;
   if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
 
   function cleanText(value, maxLen) {
@@ -362,61 +364,74 @@
     }
   }
 
+  function buildAdCard(cfg) {
+    if (!cfg || cfg.enabled !== true) return null;
+    var title = cleanText(cfg.title, 60);
+    var message = cleanText(cfg.message, 200);
+    var buttonText = cleanText(cfg.buttonText, 30) || 'Open';
+    var linkUrl = cleanUrl(cfg.linkUrl);
+    var imageUrl = cleanUrl(cfg.imageUrl);
+    if (!title || !linkUrl) return null;
+
+    // Build with textContent only — promo data is never innerHTML.
+    var card = document.createElement('div');
+    card.className = 'promo';
+
+    var label = document.createElement('p');
+    label.className = 'from';
+    label.textContent = 'SPONSORED';
+    card.appendChild(label);
+
+    if (imageUrl) {
+      var img = document.createElement('img');
+      img.className = 'promo-img';
+      img.alt = title;
+      img.loading = 'lazy';
+      img.onerror = function () { img.remove(); };
+      img.src = imageUrl;
+      card.appendChild(img);
+    }
+
+    var heading = document.createElement('h2');
+    heading.textContent = title;
+    card.appendChild(heading);
+
+    if (message) {
+      var msg = document.createElement('p');
+      msg.className = 'promo-msg';
+      msg.textContent = message;
+      card.appendChild(msg);
+    }
+
+    var btn = document.createElement('a');
+    btn.className = 'promo-btn';
+    btn.href = linkUrl;
+    btn.target = '_blank';
+    btn.rel = 'noopener';
+    btn.textContent = buttonText;
+    card.appendChild(btn);
+    return card;
+  }
+
   fetch('promo.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (res) {
       if (!res.ok) throw new Error('promo.json not available');
       return res.json();
     })
     .then(function (cfg) {
-      if (!cfg || cfg.enabled !== true) return;
-
-      var title = cleanText(cfg.title, 60);
-      var message = cleanText(cfg.message, 200);
-      var buttonText = cleanText(cfg.buttonText, 30) || 'Open';
-      var linkUrl = cleanUrl(cfg.linkUrl);
-      var imageUrl = cleanUrl(cfg.imageUrl);
-      if (!title || !linkUrl) return;
-
-      // Build with textContent only — promo data is never innerHTML.
-      var label = document.createElement('p');
-      label.className = 'from';
-      label.textContent = 'SPONSORED';
-      promoCard.appendChild(label);
-
-      if (imageUrl) {
-        var img = document.createElement('img');
-        img.className = 'promo-img';
-        img.alt = title;
-        img.loading = 'lazy';
-        img.onerror = function () { img.remove(); };
-        img.src = imageUrl;
-        promoCard.appendChild(img);
+      var list = (cfg && Array.isArray(cfg.ads)) ? cfg.ads : [cfg];
+      var shown = 0;
+      for (var i = 0; i < list.length && shown < 10; i++) {
+        var card = buildAdCard(list[i]);
+        if (card) {
+          promoContainer.appendChild(card);
+          shown++;
+        }
       }
-
-      var heading = document.createElement('h2');
-      heading.textContent = title;
-      promoCard.appendChild(heading);
-
-      if (message) {
-        var msg = document.createElement('p');
-        msg.className = 'promo-msg';
-        msg.textContent = message;
-        promoCard.appendChild(msg);
-      }
-
-      var btn = document.createElement('a');
-      btn.className = 'promo-btn';
-      btn.href = linkUrl;
-      btn.target = '_blank';
-      btn.rel = 'noopener';
-      btn.textContent = buttonText;
-      promoCard.appendChild(btn);
-
-      promoCard.hidden = false;
-      // Creator card stays visible below the ad — never hidden.
+      // Creator card stays visible below the ads — never hidden.
     })
     .catch(function () {
-      // Offline or bad file: no ad section; GJ4 card stays as always.
+      // Offline or bad file: no ad sections; GJ4 card stays as always.
     });
 })();
 </script>
