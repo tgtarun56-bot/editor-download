@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDITOR DOWNLOAD — Download the Android App</title>
+<meta name="description" content="Download the EDITOR DOWNLOAD Android app for free. Download YouTube videos in up to 4K and Instagram reels/posts from a link.">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<!--
+  HOW TO UPDATE:
+  - When a new version is released, change the "Version 1.4" text below.
+  - The app size (MB) appears automatically once the APK is in place;
+    if it does not, write it manually in the span with id="app-size".
+  - The APK is hosted as a GitHub Release asset (too large for the site itself).
+  - To publish a download link, replace BOTH occurrences of APK_DOWNLOAD_URL
+    below (the button href and the JS constant) with the release asset URL,
+    e.g. https://github.com/USERNAME/editor-download/releases/download/v1.4/Editor-Download.apk
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0f1226;
+    --card: #1a1e3a;
+    --card2: #22274a;
+    --text: #f2f3fb;
+    --muted: #b9bde0;
+    --accent: #6c5cff;
+    --accent2: #00c2a8;
+    --radius: 18px;
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #141736 0%, var(--bg) 420px);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 28px 18px 40px; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 26px 6px 8px; }
+  .hero img.logo {
+    width: min(76vw, 320px); height: auto; aspect-ratio: 1 / 1;
+    object-fit: contain; border-radius: 24px;
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 14px 36px rgba(0,0,0,.45);
+  }
+  .hero h1 { font-size: 2rem; margin: 18px 0 6px; letter-spacing: .2px; }
+  .hero .tagline { color: var(--muted); font-size: 1.05rem; max-width: 440px; margin: 0 auto; }
+  .badges { margin: 16px 0 4px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: var(--card2); color: var(--muted);
+    font-size: .82rem; padding: 5px 12px; border-radius: 999px;
+  }
+  .badge b { color: var(--text); font-weight: 600; }
+
+  /* Download button */
+  .download-box { text-align: center; margin: 26px 0 6px; }
+  a.download-btn {
+    display: inline-block; width: 100%; max-width: 420px;
+    background: linear-gradient(135deg, var(--accent), #8a4dff);
+    color: #fff; text-decoration: none; font-weight: 700; font-size: 1.18rem;
+    padding: 17px 22px; border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(108,92,255,.40);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  }
+  a.download-btn:active { transform: scale(.98); }
+  a.download-btn.disabled {
+    background: var(--card2); color: var(--muted);
+    box-shadow: none; pointer-events: none;
+  }
+  .download-note { color: var(--muted); font-size: .92rem; margin-top: 12px; }
+  .version-line { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+
+  /* Creator / social card */
+  .creator {
+    margin-top: 26px; background: var(--card); border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,.10); padding: 20px 18px; text-align: center;
+  }
+  .creator .from { color: var(--muted); font-size: .78rem; letter-spacing: 2px; font-weight: 600; }
+  .creator h2 { font-size: 1.35rem; margin: 6px 0 4px; }
+  .creator p { color: var(--muted); font-size: .94rem; margin-bottom: 16px; }
+  .social-btns { display: grid; gap: 10px; max-width: 420px; margin: 0 auto; }
+  a.social-btn {
+    display: block; text-decoration: none; font-weight: 700; font-size: 1rem;
+    padding: 14px 18px; border-radius: 14px; color: #fff;
+    transition: transform .12s ease, opacity .12s ease;
+  }
+  a.social-btn:active { transform: scale(.98); }
+  a.social-btn.yt { background: linear-gradient(135deg, #ff3d68, #8a4dff); box-shadow: 0 10px 24px rgba(255,61,104,.30); }
+  a.social-btn.ig {
+    background: transparent; color: var(--text);
+    border: 1.5px solid rgba(255,255,255,.35);
+  }
+
+  /* Sections */
+  section { margin-top: 34px; }
+  section h2 { font-size: 1.3rem; margin-bottom: 14px; }
+  .features { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 520px) { .features { grid-template-columns: 1fr 1fr; } }
+  .feature {
+    background: var(--card); border-radius: var(--radius); padding: 16px;
+  }
+  .feature .f-icon { font-size: 1.45rem; line-height: 1; }
+  .feature h3 { font-size: 1rem; margin: 9px 0 4px; }
+  .feature p { color: var(--muted); font-size: .92rem; }
+
+  .steps { display: grid; gap: 12px; }
+  .step {
+    background: var(--card); border-radius: var(--radius); padding: 16px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .step .num {
+    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), #009e86);
+    color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .step p { color: var(--muted); font-size: .96rem; padding-top: 5px; }
+  .step p b { color: var(--text); }
+
+  .faq details {
+    background: var(--card); border-radius: var(--radius);
+    padding: 14px 16px; margin-bottom: 10px;
+  }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq details p { color: var(--muted); font-size: .94rem; margin-top: 8px; }
+
+  .notice {
+    margin-top: 30px; background: rgba(0,194,168,.10);
+    border: 1px solid rgba(0,194,168,.35);
+    border-radius: var(--radius); padding: 14px 16px;
+    color: var(--muted); font-size: .92rem; text-align: center;
+  }
+  footer {
+    margin-top: 36px; text-align: center; color: var(--muted); font-size: .85rem;
+  }
+  footer .fname { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Hero -->
+  <header class="hero">
+    <img class="logo" src="logo.jpg" alt="EDITOR DOWNLOAD logo" width="1024" height="1024">
+    <h1>EDITOR DOWNLOAD</h1>
+    <p class="tagline">Download ALL YouTube videos &amp; Instagram reels, stories &amp; posts in up to 4K quality.</p>
+    <div class="badges">
+      <span class="badge"><b>Free</b> to use</span>
+      <span class="badge"><b>Android</b> only</span>
+      <span class="badge">Up to <b>4K</b> quality</span>
+    </div>
+  </header>
+
+  <!-- Download -->
+  <div class="download-box">
+    <a id="download-btn" class="download-btn" href="APK_DOWNLOAD_URL" download>⬇&nbsp; Download Android App</a>
+    <p class="download-note">Free • For Android only</p>
+    <p class="version-line">Version 1.4<span id="app-size"> • 105 MB</span></p>
+  </div>
+
+  <!-- Creator -->
+  <div class="creator">
+    <p class="from">FROM THE CREATOR</p>
+    <h2>GJ4 EDITING</h2>
+    <p>Video editing, reels &amp; status videos — follow us!</p>
+    <div class="social-btns">
+      <a class="social-btn yt" href="https://youtube.com/@gj4editing" target="_blank" rel="noopener">▶&nbsp; Subscribe GJ4 EDITING</a>
+      <a class="social-btn ig" href="https://www.instagram.com/tarun_parmar_0412/" target="_blank" rel="noopener">Follow on Instagram • @tarun_parmar_0412</a>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section>
+    <h2>What you get in the app</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="f-icon">🎬</div>
+        <h3>YouTube videos in up to 4K</h3>
+        <p>Choose quality from 360p to 2160p (4K). You get the quality the video actually has — if the video is in 4K, it downloads in 4K.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon">📸</div>
+        <h3>Instagram reels and posts</h3>
+        <p>Reels and posts download from a link. Story/highlight links are tried too, but without login Instagram sometimes does not provide stories.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon">🎵</div>
+        <h3>MP3 audio</h3>
+        <p>Want only the sound, not the video? You can download it as MP3 too.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon">🔗</div>
+        <h3>Just paste the link</h3>
+        <p>Copy the video link and paste it in the app, or share it from YouTube/Instagram and choose this app. No login needed.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon">📊</div>
+        <h3>Download progress</h3>
+        <p>See the download progress on screen, and cancel it midway if you want.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon">📁</div>
+        <h3>Saved to your Downloads folder</h3>
+        <p>Videos are saved in your phone's Downloads folder, so you can find them right away in Gallery and Files.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install steps -->
+  <section>
+    <h2>How to install</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <p>Tap the button above to <b>download the APK file</b>.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <p>Open the downloaded file. If your phone asks for <b>"unknown app"</b> permission, tap <b>Allow</b> — this is normal for direct APK installs.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <p><b>Install</b> and open the app, <b>paste the video link</b>, and download.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>Questions and answers</h2>
+    <details>
+      <summary>Why is the app not on the Play Store?</summary>
+      <p>Because of Play Store policy, apps that download YouTube videos cannot be listed there. So the app is available directly from here.</p>
+    </details>
+    <details>
+      <summary>Will it work on iPhone?</summary>
+      <p>No, this app is only for Android phones.</p>
+    </details>
+    <details>
+      <summary>Is the app free?</summary>
+      <p>Yes, the app is completely free. No payment or account needed.</p>
+    </details>
+    <details>
+      <summary>Can I download Instagram stories?</summary>
+      <p>If you paste a story link, the app will try, but Instagram sometimes does not provide stories without login, so some stories may not download. Public reels and posts download from a link.</p>
+    </details>
+  </section>
+
+  <div class="notice">
+    ⚠️ Use this app only to download <b>your own videos or videos you have permission for</b>.
+  </div>
+
+  <footer>
+    <p class="fname">EDITOR DOWNLOAD</p>
+    <p>For your own videos or videos you have permission for.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  // ============================================================
+  // APK DOWNLOAD LINK — replace this placeholder with the
+  // GitHub Release asset URL, e.g.
+  // https://github.com/USERNAME/editor-download/releases/download/v1.4/Editor-Download.apk
+  // (also replace the same placeholder in the button href above)
+  var APK_DOWNLOAD_URL = 'APK_DOWNLOAD_URL';
+  // ============================================================
+
+  var btn = document.getElementById('download-btn');
+  var sizeEl = document.getElementById('app-size');
+  if (!btn) return;
+
+  if (!APK_DOWNLOAD_URL || APK_DOWNLOAD_URL === 'APK_DOWNLOAD_URL') {
+    // Download link not published yet.
+    btn.classList.add('disabled');
+    btn.removeAttribute('href');
+    btn.textContent = 'The app is still being prepared';
+    return;
+  }
+
+  btn.setAttribute('href', APK_DOWNLOAD_URL);
+
+  // Show the real size only for a same-site file; a GitHub Release
+  // asset cannot be HEAD-checked from the browser (CORS), so the
+  // static "105 MB" text in the page is kept in that case.
+  var isAbsolute = /^https?:\/\//i.test(APK_DOWNLOAD_URL);
+  if (isAbsolute) return;
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+
+  fetch(APK_DOWNLOAD_URL, { method: 'HEAD' })
+    .then(function (res) {
+      var type = (res.headers.get('content-type') || '').toLowerCase();
+      var missing = !res.ok || type.indexOf('text/html') !== -1;
+      if (missing) {
+        btn.classList.add('disabled');
+        btn.removeAttribute('href');
+        btn.textContent = 'The app is still being prepared';
+        return;
+      }
+      var len = parseInt(res.headers.get('content-length') || '0', 10);
+      if (len > 0 && sizeEl) {
+        sizeEl.textContent = ' • ' + (len / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+    })
+    .catch(function () {
+      // If the check fails, leave the button and static size as they are.
+    });
+})();
+</script>
+</body>
+</html>
