@@ -8,13 +8,13 @@
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <!--
   HOW TO UPDATE:
-  - When a new version is released, change the "Version 1.5" text below.
+  - When a new version is released, change the "Version 1.6" text below.
   - The app size (MB) appears automatically once the APK is in place;
     if it does not, write it manually in the span with id="app-size".
   - The APK is hosted as a GitHub Release asset (too large for the site itself).
   - To publish a download link, replace BOTH occurrences of APK_DOWNLOAD_URL
     below (the button href and the JS constant) with the release asset URL,
-    e.g. https://github.com/USERNAME/editor-download/releases/download/v1.5/Editor-Download.apk
+    e.g. https://github.com/USERNAME/editor-download/releases/download/v1.6/Editor-Download.apk
 -->
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -88,7 +88,7 @@
   }
   a.social-btn:active { transform: scale(.98); }
   a.social-btn.yt { background: linear-gradient(135deg, #ff3d68, #8a4dff); box-shadow: 0 10px 24px rgba(255,61,104,.30); }
-  a.social-btn.ig {
+  a.social-btn.ig { display:flex; align-items:center; justify-content:center; gap:8px;
     background: transparent; color: var(--text);
     border: 1.5px solid rgba(255,255,255,.35);
   }
@@ -177,9 +177,9 @@
 
   <!-- Download -->
   <div class="download-box">
-    <a id="download-btn" class="download-btn" href="https://github.com/tgtarun56-bot/editor-download/releases/download/v1.5/Editor-Download.apk" download>⬇&nbsp; Download Android App</a>
+    <a id="download-btn" class="download-btn" href="https://github.com/tgtarun56-bot/editor-download/releases/download/v1.6/Editor-Download.apk" download>⬇&nbsp; Download Android App</a>
     <p class="download-note">Free • For Android only</p>
-    <p class="version-line">Version 1.5<span id="app-size"> • 105 MB</span></p>
+    <p class="version-line">Version 1.6<span id="app-size"> • 105 MB</span></p>
   </div>
 
   <!-- Sponsored ad (filled from promo.json when enabled; hidden otherwise) -->
@@ -192,7 +192,7 @@
     <p>Video editing, reels &amp; status videos — follow us!</p>
     <div class="social-btns">
       <a class="social-btn yt" href="https://youtube.com/@gj4editing" target="_blank" rel="noopener">▶&nbsp; Subscribe GJ4 EDITING</a>
-      <a class="social-btn ig" href="https://www.instagram.com/tarun_parmar_0412/" target="_blank" rel="noopener">Follow on Instagram • @tarun_parmar_0412</a>
+      <a class="social-btn ig" href="https://www.instagram.com/tarun_parmar_0412/" target="_blank" rel="noopener"><svg class="ig-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".5" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.25" fill="#fff"/></svg><span>Follow on Instagram • @tarun_parmar_0412</span></a>
     </div>
   </div>
 
@@ -289,9 +289,9 @@
   // ============================================================
   // APK DOWNLOAD LINK — replace this placeholder with the
   // GitHub Release asset URL, e.g.
-  // https://github.com/USERNAME/editor-download/releases/download/v1.5/Editor-Download.apk
+  // https://github.com/USERNAME/editor-download/releases/download/v1.6/Editor-Download.apk
   // (also replace the same placeholder in the button href above)
-  var APK_DOWNLOAD_URL = 'https://github.com/tgtarun56-bot/editor-download/releases/download/v1.5/Editor-Download.apk';
+  var APK_DOWNLOAD_URL = 'https://github.com/tgtarun56-bot/editor-download/releases/download/v1.6/Editor-Download.apk';
   // ============================================================
 
   var btn = document.getElementById('download-btn');
