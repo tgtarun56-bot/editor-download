@@ -93,6 +93,29 @@
     border: 1.5px solid rgba(255,255,255,.35);
   }
 
+  /* Sponsored (remote ad from promo.json, same file the app reads) */
+  .promo {
+    margin-top: 26px; background: var(--card); border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,.10); padding: 20px 18px; text-align: center;
+  }
+  .promo .from { color: var(--muted); font-size: .78rem; letter-spacing: 2px; font-weight: 600; }
+  .promo img.promo-img {
+    display: block; width: 100%; max-height: 220px; object-fit: cover;
+    border-radius: 14px; margin: 14px 0 4px;
+    border: 1px solid rgba(255,255,255,.14);
+  }
+  .promo h2 { font-size: 1.35rem; margin: 10px 0 4px; }
+  .promo p.promo-msg { color: var(--muted); font-size: .94rem; margin-bottom: 16px; }
+  a.promo-btn {
+    display: block; max-width: 420px; margin: 0 auto;
+    text-decoration: none; font-weight: 700; font-size: 1rem;
+    padding: 14px 18px; border-radius: 14px; color: #fff;
+    background: linear-gradient(135deg, #ff3d68, #8a4dff);
+    box-shadow: 0 10px 24px rgba(255,61,104,.30);
+    transition: transform .12s ease, opacity .12s ease;
+  }
+  a.promo-btn:active { transform: scale(.98); }
+
   /* Sections */
   section { margin-top: 34px; }
   section h2 { font-size: 1.3rem; margin-bottom: 14px; }
@@ -159,8 +182,11 @@
     <p class="version-line">Version 1.4<span id="app-size"> • 105 MB</span></p>
   </div>
 
+  <!-- Sponsored ad (filled from promo.json when enabled; hidden otherwise) -->
+  <div id="promo-card" class="promo" hidden></div>
+
   <!-- Creator -->
-  <div class="creator">
+  <div id="creator-card" class="creator">
     <p class="from">FROM THE CREATOR</p>
     <h2>GJ4 EDITING</h2>
     <p>Video editing, reels &amp; status videos — follow us!</p>
@@ -306,6 +332,90 @@
     })
     .catch(function () {
       // If the check fails, leave the button and static size as they are.
+    });
+})();
+</script>
+<script>
+(function () {
+  // Remote ad: the SAME promo.json the Android app reads, so one
+  // edit changes the ad on this page and in the app. When the ad
+  // is disabled/invalid/unreachable, the GJ4 EDITING creator card
+  // below stays exactly as it is.
+  var promoCard = document.getElementById('promo-card');
+  var creatorCard = document.getElementById('creator-card');
+  if (!promoCard || !creatorCard) return;
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+
+  function cleanText(value, maxLen) {
+    if (typeof value !== 'string') return '';
+    return value.trim().slice(0, maxLen);
+  }
+  function cleanUrl(value) {
+    if (typeof value !== 'string') return '';
+    try {
+      var u = new URL(value.trim());
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      return u.href;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  fetch('promo.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('promo.json not available');
+      return res.json();
+    })
+    .then(function (cfg) {
+      if (!cfg || cfg.enabled !== true) return;
+
+      var title = cleanText(cfg.title, 60);
+      var message = cleanText(cfg.message, 200);
+      var buttonText = cleanText(cfg.buttonText, 30) || 'Open';
+      var linkUrl = cleanUrl(cfg.linkUrl);
+      var imageUrl = cleanUrl(cfg.imageUrl);
+      if (!title || !linkUrl) return;
+
+      // Build with textContent only — promo data is never innerHTML.
+      var label = document.createElement('p');
+      label.className = 'from';
+      label.textContent = 'SPONSORED';
+      promoCard.appendChild(label);
+
+      if (imageUrl) {
+        var img = document.createElement('img');
+        img.className = 'promo-img';
+        img.alt = title;
+        img.loading = 'lazy';
+        img.onerror = function () { img.remove(); };
+        img.src = imageUrl;
+        promoCard.appendChild(img);
+      }
+
+      var heading = document.createElement('h2');
+      heading.textContent = title;
+      promoCard.appendChild(heading);
+
+      if (message) {
+        var msg = document.createElement('p');
+        msg.className = 'promo-msg';
+        msg.textContent = message;
+        promoCard.appendChild(msg);
+      }
+
+      var btn = document.createElement('a');
+      btn.className = 'promo-btn';
+      btn.href = linkUrl;
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+      btn.textContent = buttonText;
+      promoCard.appendChild(btn);
+
+      promoCard.hidden = false;
+      creatorCard.hidden = true;
+    })
+    .catch(function () {
+      // Offline or bad file: keep the GJ4 EDITING creator card.
     });
 })();
 </script>
