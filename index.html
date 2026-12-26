@@ -8,13 +8,13 @@
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <!--
   HOW TO UPDATE:
-  - When a new version is released, change the "Version 1.6" text below.
+  - When a new version is released, change the "Version 1.7" text below.
   - The app size (MB) appears automatically once the APK is in place;
     if it does not, write it manually in the span with id="app-size".
   - The APK is hosted as a GitHub Release asset (too large for the site itself).
   - To publish a download link, replace BOTH occurrences of APK_DOWNLOAD_URL
     below (the button href and the JS constant) with the release asset URL,
-    e.g. https://github.com/USERNAME/editor-download/releases/download/v1.6/Editor-Download.apk
+    e.g. https://github.com/USERNAME/editor-download/releases/download/v1.7/Editor-Download.apk
 -->
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -177,15 +177,15 @@
 
   <!-- Download -->
   <div class="download-box">
-    <a id="download-btn" class="download-btn" href="https://github.com/tgtarun56-bot/editor-download/releases/download/v1.6/Editor-Download.apk" download>⬇&nbsp; Download Android App</a>
+    <a id="download-btn" class="download-btn" href="https://github.com/tgtarun56-bot/editor-download/releases/download/v1.7/Editor-Download.apk" download>⬇&nbsp; Download Android App</a>
     <p class="download-note">Free • For Android only</p>
-    <p class="version-line">Version 1.6<span id="app-size"> • 105 MB</span></p>
+    <p class="version-line">Version 1.7<span id="app-size"> • 105 MB</span></p>
   </div>
 
-  <!-- Sponsored ad (filled from promo.json when enabled; hidden otherwise) -->
+  <!-- Sponsored ad: its OWN section above the creator card (filled from promo.json when enabled; hidden otherwise). The GJ4 creator card below ALWAYS stays visible. -->
   <div id="promo-card" class="promo" hidden></div>
 
-  <!-- Creator -->
+  <!-- Creator (always visible, even when an ad is on) -->
   <div id="creator-card" class="creator">
     <p class="from">FROM THE CREATOR</p>
     <h2>GJ4 EDITING</h2>
@@ -289,9 +289,9 @@
   // ============================================================
   // APK DOWNLOAD LINK — replace this placeholder with the
   // GitHub Release asset URL, e.g.
-  // https://github.com/USERNAME/editor-download/releases/download/v1.6/Editor-Download.apk
+  // https://github.com/USERNAME/editor-download/releases/download/v1.7/Editor-Download.apk
   // (also replace the same placeholder in the button href above)
-  var APK_DOWNLOAD_URL = 'https://github.com/tgtarun56-bot/editor-download/releases/download/v1.6/Editor-Download.apk';
+  var APK_DOWNLOAD_URL = 'https://github.com/tgtarun56-bot/editor-download/releases/download/v1.7/Editor-Download.apk';
   // ============================================================
 
   var btn = document.getElementById('download-btn');
@@ -338,9 +338,10 @@
 <script>
 (function () {
   // Remote ad: the SAME promo.json the Android app reads, so one
-  // edit changes the ad on this page and in the app. When the ad
-  // is disabled/invalid/unreachable, the GJ4 EDITING creator card
-  // below stays exactly as it is.
+  // edit changes the ad on this page and in the app. The ad gets
+  // its own section ABOVE the creator card; the GJ4 EDITING creator
+  // card (channel + Instagram ID) ALWAYS stays visible below it,
+  // whether the ad is on, off, invalid or unreachable.
   var promoCard = document.getElementById('promo-card');
   var creatorCard = document.getElementById('creator-card');
   if (!promoCard || !creatorCard) return;
@@ -412,10 +413,10 @@
       promoCard.appendChild(btn);
 
       promoCard.hidden = false;
-      creatorCard.hidden = true;
+      // Creator card stays visible below the ad — never hidden.
     })
     .catch(function () {
-      // Offline or bad file: keep the GJ4 EDITING creator card.
+      // Offline or bad file: no ad section; GJ4 card stays as always.
     });
 })();
 </script>
