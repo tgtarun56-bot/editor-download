@@ -8,13 +8,13 @@
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <!--
   HOW TO UPDATE:
-  - When a new version is released, change the "Version 2.3" text below.
+  - When a new version is released, change the "Version 2.6" text below.
   - The app size (MB) appears automatically once the APK is in place;
     if it does not, write it manually in the span with id="app-size".
   - The APK is hosted as a GitHub Release asset (too large for the site itself).
   - To publish a download link, replace BOTH occurrences of APK_DOWNLOAD_URL
     below (the button href and the JS constant) with the release asset URL,
-    e.g. https://github.com/USERNAME/editor-download/releases/download/v2.3/Editor-Download.apk
+    e.g. https://github.com/USERNAME/editor-download/releases/download/v2.6/Editor-Download.apk
 -->
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -158,6 +158,16 @@
     margin-top: 36px; text-align: center; color: var(--muted); font-size: .85rem;
   }
   footer .fname { color: var(--text); font-weight: 600; }
+
+  /* Small ad popup (v2.6): once per page load, clear Close */
+  .ad-popup-backdrop{position:fixed;inset:0;background:rgba(5,6,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+  .ad-popup{position:relative;width:100%;max-width:360px;background:var(--card);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .ad-popup .from{color:var(--muted);font-size:.78rem;letter-spacing:2px;font-weight:600}
+  .ad-popup img{width:100%;max-height:180px;object-fit:cover;border-radius:14px;margin:12px 0 4px}
+  .ad-popup h2{font-size:1.25rem;margin:8px 0 4px}
+  .ad-popup p.msg{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+  .ad-popup-x{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(0,0,0,.35);color:#fff;font-size:1.35rem;font-weight:700;cursor:pointer;line-height:1}
+  .ad-popup-close{display:block;width:100%;margin-top:10px;padding:13px 18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--text);font-weight:700;font-size:1rem;cursor:pointer}
 </style>
 </head>
 <body>
@@ -177,9 +187,9 @@
 
   <!-- Download -->
   <div class="download-box">
-    <a id="download-btn" class="download-btn" href="https://github.com/tgtarun56-bot/editor-download/releases/download/v2.3/Editor-Download.apk" download>⬇&nbsp; Download Android App</a>
+    <a id="download-btn" class="download-btn" href="https://github.com/tgtarun56-bot/editor-download/releases/download/v2.6/Editor-Download.apk" download>⬇&nbsp; Download Android App</a>
     <p class="download-note">Free • For Android only</p>
-    <p class="version-line">Version 2.3<span id="app-size"> • 105 MB</span></p>
+    <p class="version-line">Version 2.6<span id="app-size"> • 105 MB</span></p>
   </div>
 
   <!-- Sponsored ads: their OWN sections above the creator card, one per enabled ad in promo.json (single object or {"ads":[...]}). The GJ4 creator card below ALWAYS stays visible. -->
@@ -208,7 +218,7 @@
       <div class="feature">
         <div class="f-icon">📸</div>
         <h3>Instagram reels and posts</h3>
-        <p>Reels and posts download from a link. Story/highlight links are tried too, but without login Instagram sometimes does not provide stories.</p>
+        <p>Reels and posts download from a link. For stories and highlights, tap Login with Instagram in the app once — the login stays saved on your phone. Your password is never seen or saved by the app.</p>
       </div>
       <div class="feature">
         <div class="f-icon">🎵</div>
@@ -218,7 +228,7 @@
       <div class="feature">
         <div class="f-icon">🔗</div>
         <h3>Share from Instagram/YouTube</h3>
-        <p>Share from Instagram/YouTube and choose EDITOR DOWNLOAD — quality options load automatically, choose your quality and tap Download. Or copy the link and paste it in the app. No login needed.</p>
+        <p>Share from Instagram/YouTube and choose EDITOR DOWNLOAD — quality options load automatically, choose your quality and tap Download. Or copy the link and paste it in the app. Reels and posts work without login.</p>
       </div>
       <div class="feature">
         <div class="f-icon">📊</div>
@@ -269,7 +279,7 @@
     </details>
     <details>
       <summary>Can I download Instagram stories?</summary>
-      <p>If you paste a story link, the app will try, but Instagram sometimes does not provide stories without login, so some stories may not download. Public reels and posts download from a link.</p>
+      <p>Yes. Tap Login with Instagram in the app and login on Instagram's own page once — the login stays saved, so you do not login again every time. Then share or paste the story/highlight link, choose quality and tap Download. Your password is never seen or saved by the app, and Logout / Remove Login removes the saved login anytime.</p>
     </details>
   </section>
 
@@ -289,9 +299,9 @@
   // ============================================================
   // APK DOWNLOAD LINK — replace this placeholder with the
   // GitHub Release asset URL, e.g.
-  // https://github.com/USERNAME/editor-download/releases/download/v2.3/Editor-Download.apk
+  // https://github.com/USERNAME/editor-download/releases/download/v2.6/Editor-Download.apk
   // (also replace the same placeholder in the button href above)
-  var APK_DOWNLOAD_URL = 'https://github.com/tgtarun56-bot/editor-download/releases/download/v2.3/Editor-Download.apk';
+  var APK_DOWNLOAD_URL = 'https://github.com/tgtarun56-bot/editor-download/releases/download/v2.6/Editor-Download.apk';
   // ============================================================
 
   var btn = document.getElementById('download-btn');
@@ -421,12 +431,76 @@
     .then(function (cfg) {
       var list = (cfg && Array.isArray(cfg.ads)) ? cfg.ads : [cfg];
       var shown = 0;
+      var firstAd = null;
       for (var i = 0; i < list.length && shown < 10; i++) {
         var card = buildAdCard(list[i]);
         if (card) {
           promoContainer.appendChild(card);
+          if (!firstAd) firstAd = list[i];
           shown++;
         }
+      }
+
+      // Small ad popup once per page load (first enabled ad only),
+      // with a big clear ✕ Close + Close button. SPONSORED sections
+      // and the GJ4 creator card stay on the page as always.
+      if (firstAd) {
+        setTimeout(function () {
+          var title = cleanText(firstAd.title, 60);
+          var linkUrl = cleanUrl(firstAd.linkUrl);
+          if (!title || !linkUrl) return;
+          var backdrop = document.createElement('div');
+          backdrop.className = 'ad-popup-backdrop';
+          var box = document.createElement('div');
+          box.className = 'ad-popup';
+          box.setAttribute('role', 'dialog');
+          box.setAttribute('aria-label', 'Advertisement');
+          function closePopup() { backdrop.remove(); }
+          var x = document.createElement('button');
+          x.className = 'ad-popup-x';
+          x.textContent = '\u2715';
+          x.setAttribute('aria-label', 'Close advertisement');
+          x.onclick = closePopup;
+          box.appendChild(x);
+          var label = document.createElement('p');
+          label.className = 'from';
+          label.textContent = 'SPONSORED';
+          box.appendChild(label);
+          var imageUrl = cleanUrl(firstAd.imageUrl);
+          if (imageUrl) {
+            var img = document.createElement('img');
+            img.alt = title;
+            img.onerror = function () { img.remove(); };
+            img.src = imageUrl;
+            box.appendChild(img);
+          }
+          var heading = document.createElement('h2');
+          heading.textContent = title;
+          box.appendChild(heading);
+          var message = cleanText(firstAd.message, 200);
+          if (message) {
+            var msg = document.createElement('p');
+            msg.className = 'msg';
+            msg.textContent = message;
+            box.appendChild(msg);
+          }
+          var btn = document.createElement('a');
+          btn.className = 'promo-btn';
+          btn.href = linkUrl;
+          btn.target = '_blank';
+          btn.rel = 'noopener';
+          btn.textContent = cleanText(firstAd.buttonText, 30) || 'Open';
+          btn.onclick = closePopup;
+          box.appendChild(btn);
+          var closeBtn = document.createElement('button');
+          closeBtn.className = 'ad-popup-close';
+          closeBtn.textContent = 'Close';
+          closeBtn.onclick = closePopup;
+          box.appendChild(closeBtn);
+          backdrop.onclick = function (e) { if (e.target === backdrop) closePopup(); };
+          backdrop.appendChild(box);
+          document.body.appendChild(backdrop);
+        }, 1200);
       }
       // Creator card stays visible below the ads — never hidden.
     })
