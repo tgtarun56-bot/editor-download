@@ -8,13 +8,13 @@
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <!--
   HOW TO UPDATE:
-  - When a new version is released, change the "Version 1.4" text below.
+  - When a new version is released, change the "Version 1.5" text below.
   - The app size (MB) appears automatically once the APK is in place;
     if it does not, write it manually in the span with id="app-size".
   - The APK is hosted as a GitHub Release asset (too large for the site itself).
   - To publish a download link, replace BOTH occurrences of APK_DOWNLOAD_URL
     below (the button href and the JS constant) with the release asset URL,
-    e.g. https://github.com/USERNAME/editor-download/releases/download/v1.4/Editor-Download.apk
+    e.g. https://github.com/USERNAME/editor-download/releases/download/v1.5/Editor-Download.apk
 -->
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -177,9 +177,9 @@
 
   <!-- Download -->
   <div class="download-box">
-    <a id="download-btn" class="download-btn" href="APK_DOWNLOAD_URL" download>⬇&nbsp; Download Android App</a>
+    <a id="download-btn" class="download-btn" href="https://github.com/tgtarun56-bot/editor-download/releases/download/v1.5/Editor-Download.apk" download>⬇&nbsp; Download Android App</a>
     <p class="download-note">Free • For Android only</p>
-    <p class="version-line">Version 1.4<span id="app-size"> • 105 MB</span></p>
+    <p class="version-line">Version 1.5<span id="app-size"> • 105 MB</span></p>
   </div>
 
   <!-- Sponsored ad (filled from promo.json when enabled; hidden otherwise) -->
@@ -289,9 +289,9 @@
   // ============================================================
   // APK DOWNLOAD LINK — replace this placeholder with the
   // GitHub Release asset URL, e.g.
-  // https://github.com/USERNAME/editor-download/releases/download/v1.4/Editor-Download.apk
+  // https://github.com/USERNAME/editor-download/releases/download/v1.5/Editor-Download.apk
   // (also replace the same placeholder in the button href above)
-  var APK_DOWNLOAD_URL = 'APK_DOWNLOAD_URL';
+  var APK_DOWNLOAD_URL = 'https://github.com/tgtarun56-bot/editor-download/releases/download/v1.5/Editor-Download.apk';
   // ============================================================
 
   var btn = document.getElementById('download-btn');
